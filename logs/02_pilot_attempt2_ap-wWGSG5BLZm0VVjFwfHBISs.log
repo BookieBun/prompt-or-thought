@@ -1,0 +1,59 @@
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU Traceback (most recent call last):
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     yield
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     values = io_context.call_function_sync()
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/root/modal_behaviour.py", line 103, in prepare
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     rows = _load_split(split)
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU            ^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/root/modal_behaviour.py", line 55, in _load_split
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     return load_dataset(
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU            ^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/usr/local/lib/python3.12/site-packages/datasets/load.py", line 2132, in load_dataset
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     builder_instance = load_dataset_builder(
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU                        ^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1853, in load_dataset_builder
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     dataset_module = dataset_module_factory(
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU                      ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1717, in dataset_module_factory
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     raise e1 from None
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU   File "/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1701, in dataset_module_factory
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU     raise DatasetNotFoundError(message) from e
+2026-12-06 20:38:01-08:00 fu-ClTScgZ4hGYunnBWmoNnDU datasets.exceptions.DatasetNotFoundError: Dataset 'allenai/wildguardmix' is a gated dataset on the Hub. Visit the dataset page at https://huggingface.co/datasets/allenai/wildguardmix to ask for access.
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy Traceback (most recent call last):
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     yield
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     values = io_context.call_function_sync()
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/root/modal_behaviour.py", line 264, in orchestrate
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     prepared = prepare.remote(split)
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy                ^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_object.py", line 49, in wrapped
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     return await method(self, *args, **kwargs)
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_functions.py", line 2106, in remote
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     return await self._call_function(args, kwargs)
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_functions.py", line 2041, in _call_function
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     return await invocation.run_function()
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_functions.py", line 456, in run_function
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     return await _process_result(
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy            ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "/pkg/modal/_utils/function_utils.py", line 588, in _process_result
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy     raise exc_with_hints(exc)
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/root/modal_behaviour.py", line 103, in prepare
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/root/modal_behaviour.py", line 55, in _load_split
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/usr/local/lib/python3.12/site-packages/datasets/load.py", line 2132, in load_dataset
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1853, in load_dataset_builder
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1717, in dataset_module_factory
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy   File "<ta-01M97CH24X6QSZJC08RJDMTEXR>:/usr/local/lib/python3.12/site-packages/datasets/load.py", line 1701, in dataset_module_factory
+2026-12-06 20:38:03-08:00 fu-SHHJLoUk9RCHs59xm4VBjy datasets.exceptions.DatasetNotFoundError: Dataset 'allenai/wildguardmix' is a gated dataset on the Hub. Visit the dataset page at https://huggingface.co/datasets/allenai/wildguardmix to ask for access.

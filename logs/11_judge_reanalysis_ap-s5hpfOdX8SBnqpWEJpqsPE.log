@@ -1,0 +1,3 @@
+2026-12-07 10:56:29-08:00 Stopping app - local entrypoint completed.
+2026-12-07 10:56:30-08:00 fu-LD5FLBEHxKvDooTA9i9g4A [W1207 18:56:30.793391073 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+2026-12-07 10:56:30-08:00 fu-OdNPJXtyessS8i0GlqsGqh [W1207 18:56:30.899538687 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

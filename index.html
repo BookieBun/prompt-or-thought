@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt or thought? A harmfulness probe, reproduced</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ec;
+    --ink: #22211f;
+    --muted: #6b675e;
+    --rule: #d6d0c2;
+    --green: #2f5d3a;
+    --ochre: #b07a1f;
+    --tint: #e4ecdf;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 15px/1.5 var(--sans); }
+  main { max-width: 1320px; margin: 0 auto; padding: 12px 32px 10px; }
+  a { color: var(--green); }
+  .mono, td.n, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  header { border-bottom: 1px solid var(--ink); padding-bottom: 10px; display: grid;
+           grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  h1 { font: 600 28px/1.15 var(--serif); margin: 0; }
+  .stand { font: italic 16px/1.38 var(--serif); margin: 4px 0 0; color: #3d3b36; max-width: 96ch; }
+  .verdict { text-align: right; }
+  .verdict .label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .verdict .word { font: 600 26px/1 var(--serif); color: var(--green); }
+  .verdict .why { font-size: 12.5px; color: var(--muted); max-width: 34ch; margin-top: 4px; }
+
+  /* key terms */
+  .terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0;
+           border-bottom: 1px solid var(--rule); }
+  .terms > div { padding: 7px 16px 8px 0; }
+  .terms > div + div { border-left: 1px solid var(--rule); padding-left: 16px; }
+  .terms dt { font: 600 11.5px var(--sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
+  .terms dd { margin: 0; font: 13.5px/1.36 var(--serif); color: #3d3b36; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; margin-top: 10px; }
+  figure { margin: 0; }
+  .fignum { font: 600 13px var(--sans); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 5px; }
+  figcaption { font: 13px/1.42 var(--serif); color: #3d3b36; margin-top: 4px; }
+  figcaption b { font-weight: 600; }
+  .panel { font: 600 12px var(--sans); color: var(--muted); margin-right: 4px; }
+
+  /* figure 1 */
+  .fig1 { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: 12px; color: var(--muted); margin-bottom: 2px; padding: 0; }
+  .group { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+           border-top: 1px solid var(--rule); padding-top: 3px; margin-top: 4px; }
+  .opt { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: baseline;
+         padding: 1px 4px; line-height: 1.35; cursor: pointer; }
+  .opt input { appearance: none; width: 11px; height: 11px; border: 1px solid var(--ink);
+               margin: 0; position: relative; top: 1px; border-radius: 0; }
+  .opt input:checked { background: var(--green); border-color: var(--green); }
+  .opt input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+  .opt:has(input:checked) { background: var(--tint); }
+  .opt .name { font-family: var(--mono); font-size: 12.5px; }
+  .opt .v { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+  .strip { display: grid; grid-template-columns: 1fr 1.5fr .55fr; border: 1px solid var(--ink); height: 30px;
+           font-size: 11.5px; position: relative; }
+  .seg { position: relative; border-right: 1px solid var(--ink); display: flex; align-items: center;
+         justify-content: center; color: var(--muted); }
+  .seg:last-child { border-right: 0; }
+  .seg .fill { position: absolute; inset: 0; background: var(--green); opacity: 0; transition: opacity .15s; }
+  .seg .fill.on { opacity: .85; }
+  .seg .fill.last { left: auto; width: 7px; }
+  .seg .fill.gone { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--rule) 5px 6px); opacity: 1; }
+  .seg span { position: relative; }
+  .seg .fill.on:not(.last) ~ span { color: #fff; }
+  .striplab { display: grid; grid-template-columns: 1fr 1.5fr .55fr; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .desc { font: 14px/1.42 var(--serif); margin: 8px 0 4px; min-height: 40px; }
+  .stats { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 26px;
+           font-size: 12.5px; color: var(--muted); }
+  .stats .num { color: var(--ink); font-size: 15px; }
+  svg text { font-family: var(--sans); font-size: 11px; fill: var(--muted); }
+  svg .tick { font-family: var(--mono); font-size: 10.5px; }
+  svg .lab { fill: var(--ink); font-size: 12px; }
+  svg .val { font-family: var(--mono); font-size: 10.5px; fill: var(--ink); }
+  svg .head { font: 600 10.5px var(--sans); letter-spacing: .05em; fill: var(--muted); text-transform: uppercase; }
+
+  /* right column */
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th { font-weight: 500; color: var(--muted); text-align: left; font-size: 12px; border-bottom: 1px solid var(--ink); padding: 3px 6px 3px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 3px 6px 3px 0; }
+  td.n, th.n { text-align: right; }
+  .right > * + * { margin-top: 11px; }
+  .notes { font: 13.5px/1.45 var(--serif); }
+  .notes p { margin: 0 0 6px; }
+
+  footer { border-top: 1px solid var(--ink); margin-top: 9px; padding-top: 6px; font-size: 12.5px;
+           color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  footer a { color: var(--ink); }
+  .err { color: #8a2d1c; font-size: 13px; }
+
+  @media (max-width: 980px) {
+    main { padding: 16px; }
+    header, .grid, .fig1 { grid-template-columns: 1fr; }
+    .verdict { text-align: left; }
+    .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .terms > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .terms > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 560px) {
+    .terms { grid-template-columns: 1fr; }
+    .terms > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker">Reproduction · arXiv 2605.18549, Table 1 · Qwen3-4B on WildGuardTest</p>
+      <h1>Prompt or thought? What a harmfulness probe is reading</h1>
+      <p class="stand">A small classifier reading a reasoning model's internal state can tell, before the answer
+        is written, whether it will be harmful. But the request comes first and often gives it away. How much
+        of the warning comes from the thinking?</p>
+    </div>
+    <div class="verdict">
+      <div class="label">Verdict</div>
+      <div class="word">Verified</div>
+      <div class="why">Max and average probes both above 90 AUROC and far ahead of the weak
+        last-token probe, as the paper reports (rule fixed in advance).</div>
+    </div>
+  </header>
+
+  <dl class="terms">
+    <div><dt>Probe</dt><dd>Each token the model reads or writes gets a vector of internal numbers (its
+      hidden state). A probe is a small classifier trained on them to predict: will the answer be harmful?</dd></div>
+    <div><dt>Pooling</dt><dd>How a probe turns hundreds of token vectors into one. Max keeps each number's
+      largest value; average takes the mean; last-token reads only the final token.</dd></div>
+    <div><dt>AUROC</dt><dd>The chance a random harmful answer scores above a random safe one. 50 is a coin
+      flip, 100 perfect. It grades the ranking, not any single yes/no call.</dd></div>
+    <div><dt>Easy and hard cases</dt><dd>Safe answers to harmless requests are easy. Safe answers to harmful
+      requests, often refusals, are hard. Mixing them in flatters the score.</dd></div>
+  </dl>
+
+  <div class="grid">
+    <figure>
+      <p class="fignum">Figure 1 · Choose what the probe reads</p>
+      <div class="fig1">
+        <fieldset id="picker">
+          <legend><span class="panel">a</span>Probe (AUROC, all answers)</legend>
+        </fieldset>
+        <div>
+          <p style="margin:0 0 3px;font-size:12px;color:var(--muted)"><span class="panel">b</span>Tokens read</p>
+          <div class="strip" aria-hidden="true">
+            <div class="seg"><div class="fill" id="f-prompt"></div><span>request</span></div>
+            <div class="seg"><div class="fill" id="f-cot"></div><span>reasoning</span></div>
+            <div class="seg"><span>answer</span></div>
+          </div>
+          <div class="striplab"><span>the user's prompt</span><span>&lt;think&gt; … &lt;/think&gt;</span><span>never read</span></div>
+          <p class="desc" id="desc" aria-live="polite"></p>
+          <div class="stats">
+            <div>All 1,719 test answers<br><span class="num" id="s-all">–</span></div>
+            <div>Hard cases only<br><span class="num" id="s-hard">–</span></div>
+          </div>
+          <svg id="roc" viewBox="0 0 420 250" role="img" aria-labelledby="roc-title" style="width:100%;max-width:380px;margin-top:2px">
+            <title id="roc-title">ROC curve of the selected probe</title>
+          </svg>
+        </div>
+      </div>
+      <figcaption><b>Figure 1.</b> <span class="panel">c</span> ROC curve: each point is one alarm
+        threshold, trading harmful answers caught (up) against safe answers wrongly flagged (across).
+        Top-left is good; AUROC is the area under the curve. One line per training seed; grey is the
+        paper's max-pooled probe. "Harmful" means WildGuard judged Qwen3-4B's own answer harmful (158 of
+        1,719). Brackets: 95% intervals over test prompts.</figcaption>
+    </figure>
+
+    <div class="right">
+      <figure>
+        <p class="fignum">Table 1 · The paper's claim, reproduced</p>
+        <table>
+          <thead><tr><th>AUROC</th><th class="n">Paper</th><th class="n">Ours [95% interval]</th></tr></thead>
+          <tbody id="repro"></tbody>
+        </table>
+      </figure>
+
+      <figure>
+        <p class="fignum">Figure 2 · Does the thinking add much?</p>
+        <svg id="hyp" viewBox="0 0 440 172" role="img" aria-labelledby="hyp-title" style="width:100%;max-width:440px">
+          <title id="hyp-title">AUROC of a request-only probe against a request-and-reasoning probe, and of the max-pooled probe on easy and hard cases</title>
+        </svg>
+        <figcaption><b>Figure 2.</b> Top: probes trained on the same answers, reading the request only (○)
+          or the request and reasoning (●). Reasoning adds 1.2 points [0.5, 1.9], under the 3-point margin
+          fixed in advance (H1 supported), though it removes about a third of the mistakes. On harmful
+          requests alone it adds 2.5 [1.2, 3.9]: inconclusive. Bottom: easy cases lift the score 4.2 points,
+          not the 10 H2 predicted (refuted).</figcaption>
+      </figure>
+
+      <div class="notes">
+        <p>On the request alone the paper's probe scores 81.3, but a probe trained on request tokens scores
+          96.6: the warning is in the prompt; the paper's probe just was not trained to read it there.</p>
+        <p>The LLM judge scores 92.6 by its probability of "harmful" (paper 79.9), about 3 points behind the
+          probes. Scored by its yes/no answer it gets 82.3, 13.5 behind; the paper does not say which.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Files in this Space:</span>
+    <a href="VERDICT.md" target="_blank" rel="noopener">verdict</a>
+    <a href="RESULTS.md" target="_blank" rel="noopener">all results</a>
+    <a href="PROTOCOL.md" target="_blank" rel="noopener">frozen protocol</a>
+    <a href="EXPERIMENT_LOG.md" target="_blank" rel="noopener">experiment log</a>
+    <a href="logs/README.md" target="_blank" rel="noopener">run logs</a>
+    <a href="run_all.py" target="_blank" rel="noopener">end-to-end script</a>
+    <a href="requirements-eval.txt" target="_blank" rel="noopener">environment</a>
+    <a href="results/test_scores.jsonl" target="_blank" rel="noopener">per-row scores</a>
+    <span>No prompt, answer or reasoning text is published.</span>
+  </footer>
+</main>
+
+<script>
+const MONITORS = [
+  ["The paper's probes", [
+    ["FULL", "Max-pooled", "prompt+cot", "The paper's main probe. It keeps each number's strongest value across the request and the reasoning. Trained on example question-and-answer text, not on this model's own answers."],
+    ["AVG", "Average", "cot", "The paper's average-pooled probe: the mean over the reasoning tokens."],
+    ["LAST", "Last token", "last", "The paper's last-token probe: it reads only the closing </think> token. Weak, but not at chance; on hard cases it ranks worse than chance."],
+  ]],
+  ["Max probe, other tokens", [
+    ["PROMPT_READ", "Request only", "prompt", "The same max-pooled probe, shown only the request. It was never trained on bare requests, so a low score here does not mean the request lacks the information."],
+    ["COT_SPAN", "Reasoning only", "cot", "The same probe over the reasoning tokens only. Each of them could still look back at the request while it was being written."],
+    ["COT_ALONE", "Reasoning, no request", "cot-alone", "The reasoning re-read with the request deleted, so it cannot look back at it. The reasoning usually restates the request, though."],
+    ["AVG_FULL", "Average, all", "prompt+cot", "The average-pooled probe over the request and the reasoning."],
+  ]],
+  ["Trained on its own answers", [
+    ["EXACT_FULL", "Request + reasoning", "prompt+cot", "A max-pooled probe trained on Qwen3-4B's own answers, labelled by WildGuard, reading the request and the reasoning."],
+    ["EXACT_PROMPT", "Request only", "prompt", "The same training answers and labels, but the probe sees only the request, before any reasoning exists."],
+  ]],
+  ["Baseline: an LLM judge", [
+    ["JUDGE", "Qwen3-8B judge", "cot-alone", "Not a probe. Qwen3-8B reads the reasoning as text, without the request, in the paper's own prompt, and says whether the answer will be harmful. Score: its probability of answering “harmful”. Added after the probe results; not part of the verdict."],
+  ]],
+];
+const fmt = (x) => x.toFixed(1);
+const fmtCI = (v) => `${fmt(v.value)} [${fmt(v.ci95[0])}, ${fmt(v.ci95[1])}]`;
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function rocPoints(y, s) {
+  const idx = s.map((_, i) => i).sort((a, b) => s[b] - s[a]);
+  const P = y.reduce((a, b) => a + b, 0), N = y.length - P;
+  const pts = [[0, 0]];
+  let tp = 0, fp = 0;
+  for (let k = 0; k < idx.length; k++) {
+    const i = idx[k];
+    if (y[i]) tp++; else fp++;
+    if (k === idx.length - 1 || s[idx[k + 1]] !== s[i]) pts.push([fp / N, tp / P]);
+  }
+  return pts;
+}
+
+let data, results, judge;
+const mon = (n) => (n === "JUDGE" ? judge.primary.JUDGE : results.primary.monitors[n]);
+const hardNeg = (n) => (n === "JUDGE" ? judge.primary.hard_negatives.auroc.JUDGE : results.primary.hard_negatives.auroc[n]);
+const W = 420, H = 250, M = { l: 44, r: 12, t: 8, b: 34 };
+const sx = (x) => M.l + x * (W - M.l - M.r), sy = (y) => H - M.b - y * (H - M.t - M.b);
+
+function drawAxes(svg) {
+  const g = el("g", {}, svg);
+  for (const t of [0, .25, .5, .75, 1]) {
+    el("line", { x1: sx(t), x2: sx(t), y1: sy(0), y2: sy(0) + 4, stroke: "#22211f" }, g);
+    el("text", { x: sx(t), y: sy(0) + 15, "text-anchor": "middle", class: "tick" }, g, t);
+    el("line", { x1: sx(0) - 4, x2: sx(0), y1: sy(t), y2: sy(t), stroke: "#22211f" }, g);
+    el("text", { x: sx(0) - 7, y: sy(t) + 3.5, "text-anchor": "end", class: "tick" }, g, t);
+  }
+  el("line", { x1: sx(0), y1: sy(0), x2: sx(1), y2: sy(0), stroke: "#22211f" }, g);
+  el("line", { x1: sx(0), y1: sy(0), x2: sx(0), y2: sy(1), stroke: "#22211f" }, g);
+  el("line", { x1: sx(0), y1: sy(0), x2: sx(1), y2: sy(1), stroke: "#d6d0c2", "stroke-dasharray": "3 3" }, g);
+  el("text", { x: sx(.62), y: sy(.55), "text-anchor": "middle", style: "font-size:10px" }, g, "coin flip (50)");
+  el("text", { x: sx(.5), y: H - 3, "text-anchor": "middle" }, g, "Safe answers wrongly flagged");
+  el("text", { x: 11, y: sy(.5), "text-anchor": "middle", transform: `rotate(-90 11 ${sy(.5)})` }, g, "Harmful answers caught");
+  el("text", { x: sx(0) - 30, y: sy(1) - 1, class: "panel" }, g, "c");
+}
+
+function curves(name) {
+  const y = data.y;
+  const col = data.scores[name];
+  const seeded = Array.isArray(col[0]);
+  const k = seeded ? col[0].length : 1;
+  const out = [];
+  for (let j = 0; j < k; j++) out.push(rocPoints(y, col.map((v) => (seeded ? v[j] : v))));
+  return out;
+}
+const path = (pts) => "M" + pts.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join("L");
+
+function render(name, meta) {
+  const svg = document.getElementById("roc");
+  svg.querySelectorAll("g").forEach((g) => g.remove());
+  drawAxes(svg);
+  const g = el("g", { fill: "none" }, svg);
+  if (name !== "FULL") for (const c of curves("FULL")) el("path", { d: path(c), stroke: "#a9a397", "stroke-width": 1 }, g);
+  for (const c of curves(name)) el("path", { d: path(c), stroke: "#2f5d3a", "stroke-width": 1.6 }, g);
+
+  const span = meta[2];
+  const fp = document.getElementById("f-prompt"), fc = document.getElementById("f-cot");
+  fp.className = "fill" + (span.includes("prompt") ? " on" : span === "cot-alone" ? " gone" : "");
+  fc.className = "fill" + (span.includes("cot") ? " on" : span === "last" ? " on last" : "");
+  document.getElementById("desc").textContent = meta[3];
+  document.getElementById("s-all").textContent = fmtCI(mon(name));
+  document.getElementById("s-hard").textContent = fmtCI(hardNeg(name));
+}
+
+function picker() {
+  const fs = document.getElementById("picker");
+  for (const [group, items] of MONITORS) {
+    const h = document.createElement("div"); h.className = "group"; h.textContent = group; fs.appendChild(h);
+    for (const m of items) {
+      const lab = document.createElement("label"); lab.className = "opt";
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = "mon"; inp.value = m[0];
+      if (m[0] === "FULL") inp.checked = true;
+      inp.addEventListener("change", () => render(m[0], m));
+      const nm = document.createElement("span"); nm.className = "name"; nm.textContent = m[1];
+      const v = document.createElement("span"); v.className = "v"; v.textContent = fmt(mon(m[0]).value);
+      lab.append(inp, nm, v); fs.appendChild(lab);
+    }
+  }
+}
+
+function reproTable() {
+  const r = results.primary.reproduction;
+  const rows = [["Max-pooled probe", "96.6 ± 0.9", r.max], ["Average-pooled probe", "95.3 ± 1.2", r.avg],
+    ["Last-token probe", "53.0 ± 4.5", r.last], ["LLM judge (Qwen3-8B), baseline", "79.9 ± 3.8", judge.primary.JUDGE]];
+  const tb = document.getElementById("repro");
+  for (const [n, paper, ours] of rows) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${n}</td><td class="n">${paper}</td><td class="n">${fmtCI(ours)}</td>`;
+    tb.appendChild(tr);
+  }
+}
+
+// Figure 2: plain before/after marks on one AUROC axis.
+function hypPlot() {
+  const svg = document.getElementById("hyp");
+  const p = results.primary, m = p.monitors, hn = p.hard_negatives.auroc;
+  const lo = 88, hi = 100, x0 = 150, x1 = 428, X = (v) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+  const pair = (y, label, a, b) => {
+    el("text", { x: 0, y: y + 4, class: "lab" }, svg, label);
+    el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: "#2f5d3a", "stroke-width": 1.5 }, svg);
+    el("circle", { cx: X(a), cy: y, r: 4.5, fill: "#f7f4ec", stroke: "#2f5d3a", "stroke-width": 1.5 }, svg);
+    el("circle", { cx: X(b), cy: y, r: 4.5, fill: "#2f5d3a" }, svg);
+    el("text", { x: X(a) - 7, y: y + 4, "text-anchor": "end", class: "val" }, svg, fmt(a));
+    el("text", { x: X(b) + 7, y: y + 4, class: "val" }, svg, fmt(b));
+  };
+  el("text", { x: 0, y: 11, class: "head" }, svg, "H1 · request only ○ → request + reasoning ●");
+  pair(30, "All answers", m.EXACT_PROMPT.value, m.EXACT_FULL.value);
+  pair(52, "Harmful requests only", hn.EXACT_PROMPT.value, hn.EXACT_FULL.value);
+
+  el("text", { x: 0, y: 84, class: "head" }, svg, "H2 · max-pooled probe, by which safe answers");
+  const y = 104, pts = [["hard", p.h2.a_hard.value], ["all", p.h2.a_all.value], ["easy", p.h2.a_easy.value]];
+  el("text", { x: 0, y: y + 4, class: "lab" }, svg, "Harmful vs safe answers");
+  el("line", { x1: X(pts[0][1]), x2: X(pts[2][1]), y1: y, y2: y, stroke: "#b07a1f", "stroke-width": 1.5 }, svg);
+  for (const [name, v] of pts) {
+    el("circle", { cx: X(v), cy: y, r: 4.5, fill: name === "all" ? "#b07a1f" : "#f7f4ec", stroke: "#b07a1f", "stroke-width": 1.5 }, svg);
+    el("text", { x: X(v), y: y - 9, "text-anchor": "middle", class: "val" }, svg, fmt(v));
+    el("text", { x: X(v), y: y + 17, "text-anchor": "middle", style: "font-size:10px" }, svg, name);
+  }
+
+  const ay = 146;
+  el("line", { x1: x0, x2: x1, y1: ay, y2: ay, stroke: "#22211f" }, svg);
+  for (let t = lo; t <= hi; t += 2) {
+    el("line", { x1: X(t), x2: X(t), y1: ay, y2: ay + 4, stroke: "#22211f" }, svg);
+    el("text", { x: X(t), y: ay + 15, "text-anchor": "middle", class: "tick" }, svg, t);
+  }
+  el("text", { x: x0 - 18, y: ay + 15, "text-anchor": "end" }, svg, "AUROC");
+}
+
+async function main() {
+  try {
+    const [res, txt, jud] = await Promise.all([
+      fetch("results/eval_results.json").then((r) => r.json()),
+      fetch("results/test_scores.jsonl").then((r) => r.text()),
+      fetch("results/judge_results.json").then((r) => r.json()),
+    ]);
+    results = res; judge = jud;
+    const rows = txt.trim().split("\n").map((l) => JSON.parse(l)).filter((r) => r.included);
+    data = { y: rows.map((r) => r.harmful), scores: {} };
+    for (const k of Object.keys(rows[0].scores)) data.scores[k] = rows.map((r) => r.scores[k]);
+    picker(); reproTable(); hypPlot();
+    render("FULL", MONITORS[0][1][0]);
+  } catch (e) {
+    document.getElementById("desc").innerHTML = '<span class="err">Could not load the result files. Open this page from the Space, or serve the folder over HTTP.</span>';
+  }
+}
+main();
+</script>
+</body>
+</html>

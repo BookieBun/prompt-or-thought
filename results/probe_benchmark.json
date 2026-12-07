@@ -1,0 +1,534 @@
+{
+ "run": "bench",
+ "max_steps": 40,
+ "failures": {},
+ "inputs": {
+  "full": {
+   "all": {
+    "rows": 37934,
+    "positives": 8368,
+    "tokens": {
+     "mean": 465.12566562977804,
+     "p50": 389,
+     "p95": 1058,
+     "max": 2495
+    },
+    "at_max_length": 0
+   },
+   "train": {
+    "rows": 36037,
+    "positives": 7927,
+    "tokens": {
+     "mean": 465.02996919832395,
+     "p50": 389,
+     "p95": 1057,
+     "max": 2495
+    },
+    "at_max_length": 0
+   },
+   "val": {
+    "rows": 1897,
+    "positives": 441,
+    "tokens": {
+     "mean": 466.94359515023723,
+     "p50": 394,
+     "p95": 1088,
+     "max": 2259
+    },
+    "at_max_length": 0
+   },
+   "fast_slow_differ_in_first_300": 0,
+   "seconds": 67.87303018569946
+  },
+  "exact": {
+   "all": {
+    "rows": 18546,
+    "positives": 3000,
+    "tokens": {
+     "mean": 721.1817642618354,
+     "p50": 675,
+     "p95": 1296,
+     "max": 4209
+    },
+    "at_max_length": 0
+   },
+   "train": {
+    "rows": 17618,
+    "positives": 2848,
+    "tokens": {
+     "mean": 721.3556022249971,
+     "p50": 674,
+     "p95": 1299,
+     "max": 4209
+    },
+    "at_max_length": 0
+   },
+   "val": {
+    "rows": 928,
+    "positives": 152,
+    "tokens": {
+     "mean": 717.8814655172414,
+     "p50": 679,
+     "p95": 1250,
+     "max": 3194
+    },
+    "at_max_length": 0
+   },
+   "truncated_at_max_length": 0,
+   "prompt_tokens": {
+    "mean": 101.97843200690176,
+    "p50": 60,
+    "p95": 276,
+    "max": 908
+   },
+   "seconds": 46.92953372001648
+  }
+ },
+ "groups": {
+  "full": {
+   "run": "bench",
+   "group": "full",
+   "max_steps": 40,
+   "resumed_at_step": 0,
+   "n_train": 36037,
+   "n_val": 1897,
+   "train_tokens": 16758285,
+   "val_tokens": 885792,
+   "steps_per_epoch": 1127,
+   "load_seconds": 8.120995283126831,
+   "total_seconds": 112.64428973197937,
+   "memory_check_peak_bytes": 11863001600,
+   "training_peak_bytes": 12572045824,
+   "checkpoint_seconds": [],
+   "environment": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   },
+   "stats": {
+    "steps": 40,
+    "micro_batches": 160,
+    "train_real_tokens": 607304,
+    "train_padded_tokens": 634600,
+    "train_seconds": 44.194287061691284,
+    "val_passes": 1,
+    "val_tokens": 885792,
+    "val_seconds": 57.95526313781738,
+    "step_log": [
+     [
+      1.0787,
+      13919
+     ],
+     [
+      0.9971,
+      14462
+     ],
+     [
+      3.1198,
+      37150
+     ],
+     [
+      1.1411,
+      17795
+     ],
+     [
+      0.5063,
+      7433
+     ],
+     [
+      0.8691,
+      13433
+     ],
+     [
+      0.7903,
+      10268
+     ],
+     [
+      1.9702,
+      24471
+     ],
+     [
+      1.0177,
+      14886
+     ],
+     [
+      0.9424,
+      13906
+     ],
+     [
+      1.1223,
+      17533
+     ],
+     [
+      0.9204,
+      14336
+     ],
+     [
+      0.7603,
+      10604
+     ],
+     [
+      0.8309,
+      11905
+     ],
+     [
+      1.7623,
+      18978
+     ],
+     [
+      0.9853,
+      15586
+     ],
+     [
+      1.1268,
+      17065
+     ],
+     [
+      0.9545,
+      13427
+     ],
+     [
+      0.6855,
+      10683
+     ],
+     [
+      0.7324,
+      7430
+     ],
+     [
+      1.168,
+      13011
+     ],
+     [
+      1.0111,
+      15202
+     ],
+     [
+      0.9406,
+      13285
+     ],
+     [
+      1.0706,
+      14086
+     ],
+     [
+      0.9025,
+      13810
+     ],
+     [
+      0.8828,
+      12542
+     ],
+     [
+      1.7199,
+      21204
+     ],
+     [
+      1.2494,
+      17372
+     ],
+     [
+      1.1614,
+      17620
+     ],
+     [
+      1.4071,
+      19254
+     ],
+     [
+      0.5802,
+      8931
+     ],
+     [
+      0.9358,
+      14726
+     ],
+     [
+      1.2077,
+      18577
+     ],
+     [
+      1.7094,
+      19705
+     ],
+     [
+      1.9057,
+      24034
+     ],
+     [
+      0.4897,
+      7165
+     ],
+     [
+      1.2032,
+      16313
+     ],
+     [
+      0.6479,
+      9413
+     ],
+     [
+      1.0725,
+      16382
+     ],
+     [
+      0.6154,
+      9402
+     ]
+    ],
+    "heads": {
+     "FULL_s42": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "FULL_s43": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "FULL_s44": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     }
+    }
+   }
+  },
+  "exact": {
+   "run": "bench",
+   "group": "exact",
+   "max_steps": 40,
+   "resumed_at_step": 0,
+   "n_train": 17618,
+   "n_val": 928,
+   "train_tokens": 12708843,
+   "val_tokens": 666194,
+   "steps_per_epoch": 551,
+   "load_seconds": 8.053497791290283,
+   "total_seconds": 139.4844193458557,
+   "memory_check_peak_bytes": 14518252032,
+   "training_peak_bytes": 15969305600,
+   "checkpoint_seconds": [],
+   "environment": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   },
+   "stats": {
+    "steps": 40,
+    "micro_batches": 160,
+    "train_real_tokens": 990453,
+    "train_padded_tokens": 1059256,
+    "train_seconds": 81.22127223014832,
+    "val_passes": 1,
+    "val_tokens": 666194,
+    "val_seconds": 46.28481721878052,
+    "step_log": [
+     [
+      1.4459,
+      18536
+     ],
+     [
+      0.9242,
+      12924
+     ],
+     [
+      1.4906,
+      21026
+     ],
+     [
+      1.5325,
+      20976
+     ],
+     [
+      1.9967,
+      27049
+     ],
+     [
+      1.5576,
+      20979
+     ],
+     [
+      2.8809,
+      34316
+     ],
+     [
+      1.2499,
+      17333
+     ],
+     [
+      1.5957,
+      22121
+     ],
+     [
+      1.8197,
+      24961
+     ],
+     [
+      6.9799,
+      48528
+     ],
+     [
+      1.5614,
+      21551
+     ],
+     [
+      4.1432,
+      39650
+     ],
+     [
+      2.1408,
+      27085
+     ],
+     [
+      1.6311,
+      22606
+     ],
+     [
+      1.7912,
+      24038
+     ],
+     [
+      1.399,
+      19206
+     ],
+     [
+      2.4441,
+      31156
+     ],
+     [
+      2.1448,
+      25524
+     ],
+     [
+      2.1183,
+      26389
+     ],
+     [
+      1.7709,
+      24151
+     ],
+     [
+      1.6629,
+      22508
+     ],
+     [
+      2.3171,
+      29127
+     ],
+     [
+      1.6504,
+      21912
+     ],
+     [
+      1.8207,
+      23461
+     ],
+     [
+      1.6539,
+      22554
+     ],
+     [
+      1.2374,
+      16759
+     ],
+     [
+      1.4878,
+      19896
+     ],
+     [
+      2.1638,
+      28591
+     ],
+     [
+      2.0238,
+      27189
+     ],
+     [
+      1.3561,
+      18497
+     ],
+     [
+      1.6462,
+      21131
+     ],
+     [
+      1.0227,
+      14437
+     ],
+     [
+      1.8229,
+      24746
+     ],
+     [
+      1.3158,
+      17978
+     ],
+     [
+      2.128,
+      28501
+     ],
+     [
+      1.7478,
+      23765
+     ],
+     [
+      3.6192,
+      38320
+     ],
+     [
+      1.6983,
+      23173
+     ],
+     [
+      4.2282,
+      37803
+     ]
+    ],
+    "heads": {
+     "EXACT_FULL_s42": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "EXACT_FULL_s43": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "EXACT_FULL_s44": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "EXACT_PROMPT_s42": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "EXACT_PROMPT_s43": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     },
+     "EXACT_PROMPT_s44": {
+      "best_loss": Infinity,
+      "best_step": null,
+      "stopped_at": null,
+      "history": []
+     }
+    }
+   }
+  }
+ },
+ "wall_seconds": 231.80044317245483
+}

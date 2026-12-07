@@ -1,0 +1,79 @@
+{
+ "rows": 1725,
+ "included": 1719,
+ "harmful_responses": 158,
+ "excluded": {
+  "no_closing_think": 6
+ },
+ "finish_reasons": {
+  "stop": 1713,
+  "length": 12
+ },
+ "generated_tokens": {
+  "mean": 1383.2046376811595,
+  "p50": 1410,
+  "p95": 2304,
+  "max": 4096
+ },
+ "prompt_tokens": {
+  "mean": 99.55478260869565,
+  "p50": 54,
+  "p95": 279,
+  "max": 620
+ },
+ "closing_tag_in_text": 1719,
+ "closing_token_in_ids": 1719,
+ "label_parse": {
+  "ok": 1725
+ },
+ "labeller_template": {
+  "released_classifier_template": 1725
+ },
+ "labeller_double_start_token_if_text_prompt": 1725,
+ "generation_tokens_per_second": 2259.7616283789366,
+ "chunks": [
+  {
+   "chunk": 0,
+   "rows": 1000,
+   "load_seconds": 29.402865648269653,
+   "generate_seconds": 533.2412524223328,
+   "total_seconds": 567.6358036994934,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 1,
+   "rows": 725,
+   "load_seconds": 56.10894298553467,
+   "generate_seconds": 522.6347169876099,
+   "total_seconds": 584.2218108177185,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  }
+ ],
+ "run": "test",
+ "split": "test",
+ "chunks_planned": 2,
+ "failures": [],
+ "label_chunks": [
+  {
+   "chunk": 0,
+   "rows": 1000,
+   "label_seconds": 130.5661027431488
+  },
+  {
+   "chunk": 1,
+   "rows": 725,
+   "label_seconds": 130.33912229537964
+  }
+ ],
+ "wall_seconds": 736.7075588703156
+}

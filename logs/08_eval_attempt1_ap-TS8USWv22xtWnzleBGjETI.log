@@ -1,0 +1,294 @@
+2026-12-07 01:36:34-08:00 Building image im-hN2VJt50ENytNJf0SDP18k
+2026-12-07 01:36:34-08:00 
+2026-12-07 01:36:34-08:00 => Step 0: FROM base
+2026-12-07 01:36:34-08:00 
+2026-12-07 01:36:34-08:00 => Step 1: COPY /.requirements.txt /.requirements.txt
+2026-12-07 01:36:34-08:00 
+2026-12-07 01:36:34-08:00 => Step 2: RUN python -m pip install -r /.requirements.txt
+2026-12-07 01:36:34-08:00 Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+2026-12-07 01:36:34-08:00 Collecting aiohappyeyeballs==2.7.1 (from -r /.requirements.txt (line 1))
+2026-12-07 01:36:34-08:00   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-07 01:36:35-08:00 Collecting aiohttp==3.14.5 (from -r /.requirements.txt (line 3))
+2026-12-07 01:36:35-08:00   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-07 01:36:35-08:00 Collecting aiosignal==1.4.0 (from -r /.requirements.txt (line 7))
+2026-12-07 01:36:35-08:00   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-07 01:36:35-08:00 Collecting attrs==26.1.0 (from -r /.requirements.txt (line 9))
+2026-12-07 01:36:35-08:00   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-07 01:36:35-08:00 Collecting certifi==2026.11.20 (from -r /.requirements.txt (line 11))
+2026-12-07 01:36:35-08:00   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-07 01:36:35-08:00 Collecting charset-normalizer==3.5.3 (from -r /.requirements.txt (line 13))
+2026-12-07 01:36:35-08:00   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-07 01:36:35-08:00 Collecting cloudpickle==3.1.3 (from -r /.requirements.txt (line 15))
+2026-12-07 01:36:35-08:00   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-07 01:36:35-08:00 Collecting datasets==3.1.0 (from -r /.requirements.txt (line 17))
+2026-12-07 01:36:35-08:00   Downloading datasets-3.1.0-py3-none-any.whl.metadata (20 kB)
+2026-12-07 01:36:35-08:00 Collecting dill==0.3.8 (from -r /.requirements.txt (line 19))
+2026-12-07 01:36:35-08:00   Downloading dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+2026-12-07 01:36:35-08:00 Collecting filelock==4.3.3 (from -r /.requirements.txt (line 23))
+2026-12-07 01:36:35-08:00   Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+2026-12-07 01:36:35-08:00 Collecting frozenlist==1.8.0 (from -r /.requirements.txt (line 29))
+2026-12-07 01:36:35-08:00   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-07 01:36:35-08:00 Collecting fsspec==2024.9.0 (from -r /.requirements.txt (line 33))
+2026-12-07 01:36:35-08:00   Downloading fsspec-2024.9.0-py3-none-any.whl.metadata (11 kB)
+2026-12-07 01:36:35-08:00 Collecting hf-xet==1.8.0 (from -r /.requirements.txt (line 39))
+2026-12-07 01:36:35-08:00   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-12-07 01:36:35-08:00 Collecting huggingface-hub==0.36.2 (from -r /.requirements.txt (line 41))
+2026-12-07 01:36:35-08:00   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+2026-12-07 01:36:35-08:00 Collecting idna==3.21 (from -r /.requirements.txt (line 47))
+2026-12-07 01:36:35-08:00   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-07 01:36:35-08:00 Collecting jinja2==3.1.6 (from -r /.requirements.txt (line 51))
+2026-12-07 01:36:35-08:00   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-07 01:36:35-08:00 Collecting joblib==1.6.0 (from -r /.requirements.txt (line 53))
+2026-12-07 01:36:35-08:00   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-07 01:36:35-08:00 Collecting markupsafe==3.0.4 (from -r /.requirements.txt (line 55))
+2026-12-07 01:36:35-08:00   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-07 01:36:35-08:00 Collecting mpmath==1.3.0 (from -r /.requirements.txt (line 57))
+2026-12-07 01:36:35-08:00   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-07 01:36:35-08:00 Collecting multidict==7.2.1 (from -r /.requirements.txt (line 59))
+2026-12-07 01:36:36-08:00   Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-07 01:36:36-08:00 Collecting multiprocess==0.70.16 (from -r /.requirements.txt (line 63))
+2026-12-07 01:36:36-08:00   Downloading multiprocess-0.70.16-py312-none-any.whl.metadata (7.2 kB)
+2026-12-07 01:36:36-08:00 Collecting networkx==3.7 (from -r /.requirements.txt (line 65))
+2026-12-07 01:36:36-08:00   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-12-07 01:36:36-08:00 Collecting numpy==2.2.6 (from -r /.requirements.txt (line 67))
+2026-12-07 01:36:36-08:00   Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cublas-cu12==12.8.4.1 (from -r /.requirements.txt (line 75))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cuda-cupti-cu12==12.8.90 (from -r /.requirements.txt (line 80))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from -r /.requirements.txt (line 82))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cuda-runtime-cu12==12.8.90 (from -r /.requirements.txt (line 84))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cudnn-cu12==9.10.2.21 (from -r /.requirements.txt (line 86))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cufft-cu12==11.3.3.83 (from -r /.requirements.txt (line 88))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cufile-cu12==1.13.1.3 (from -r /.requirements.txt (line 90))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-curand-cu12==10.3.9.90 (from -r /.requirements.txt (line 92))
+2026-12-07 01:36:36-08:00   Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cusolver-cu12==11.7.3.90 (from -r /.requirements.txt (line 94))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cusparse-cu12==12.5.8.93 (from -r /.requirements.txt (line 96))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-cusparselt-cu12==0.7.1 (from -r /.requirements.txt (line 100))
+2026-12-07 01:36:36-08:00   Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-nccl-cu12==2.27.5 (from -r /.requirements.txt (line 102))
+2026-12-07 01:36:36-08:00   Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-nvjitlink-cu12==12.8.93 (from -r /.requirements.txt (line 104))
+2026-12-07 01:36:36-08:00   Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-nvshmem-cu12==3.3.20 (from -r /.requirements.txt (line 110))
+2026-12-07 01:36:36-08:00   Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+2026-12-07 01:36:36-08:00 Collecting nvidia-nvtx-cu12==12.8.90 (from -r /.requirements.txt (line 112))
+2026-12-07 01:36:36-08:00   Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-07 01:36:36-08:00 Collecting packaging==26.4 (from -r /.requirements.txt (line 114))
+2026-12-07 01:36:36-08:00   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-07 01:36:36-08:00 Collecting pandas==2.2.3 (from -r /.requirements.txt (line 119))
+2026-12-07 01:36:36-08:00   Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+2026-12-07 01:36:36-08:00 Collecting propcache==0.5.4 (from -r /.requirements.txt (line 123))
+2026-12-07 01:36:36-08:00   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-07 01:36:36-08:00 Collecting pyarrow==26.0.1 (from -r /.requirements.txt (line 127))
+2026-12-07 01:36:36-08:00   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-07 01:36:36-08:00 Collecting python-dateutil==4.0.0 (from -r /.requirements.txt (line 129))
+2026-12-07 01:36:36-08:00   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-07 01:36:36-08:00 Collecting pytz==2026.6 (from -r /.requirements.txt (line 131))
+2026-12-07 01:36:36-08:00   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-07 01:36:36-08:00 Collecting pyyaml==6.0.4 (from -r /.requirements.txt (line 133))
+2026-12-07 01:36:36-08:00   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-07 01:36:37-08:00 Collecting regex==2026.12.6 (from -r /.requirements.txt (line 138))
+2026-12-07 01:36:37-08:00   Downloading regex-2026.12.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-07 01:36:37-08:00 Collecting requests==2.34.2 (from -r /.requirements.txt (line 140))
+2026-12-07 01:36:37-08:00   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-07 01:36:37-08:00 Collecting safetensors==0.8.0 (from -r /.requirements.txt (line 145))
+2026-12-07 01:36:37-08:00   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-12-07 01:36:37-08:00 Collecting scikit-learn==1.6.1 (from -r /.requirements.txt (line 147))
+2026-12-07 01:36:37-08:00   Downloading scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-12-07 01:36:37-08:00 Collecting scipy==1.18.1 (from -r /.requirements.txt (line 149))
+2026-12-07 01:36:37-08:00   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-07 01:36:37-08:00 Collecting setuptools==84.2.1 (from -r /.requirements.txt (line 151))
+2026-12-07 01:36:37-08:00   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-07 01:36:37-08:00 Collecting sympy==1.14.0 (from -r /.requirements.txt (line 153))
+2026-12-07 01:36:37-08:00   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-07 01:36:37-08:00 Collecting threadpoolctl==3.8.0 (from -r /.requirements.txt (line 155))
+2026-12-07 01:36:37-08:00   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-07 01:36:37-08:00 Collecting tokenizers==0.22.2 (from -r /.requirements.txt (line 157))
+2026-12-07 01:36:37-08:00   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-12-07 01:36:37-08:00 Collecting torch==2.9.1 (from -r /.requirements.txt (line 159))
+2026-12-07 01:36:37-08:00   Downloading torch-2.9.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (30 kB)
+2026-12-07 01:36:37-08:00 Collecting tqdm==4.70.1 (from -r /.requirements.txt (line 161))
+2026-12-07 01:36:37-08:00   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-12-07 01:36:37-08:00 Collecting transformers==4.57.1 (from -r /.requirements.txt (line 166))
+2026-12-07 01:36:37-08:00   Downloading transformers-4.57.1-py3-none-any.whl.metadata (43 kB)
+2026-12-07 01:36:37-08:00 Collecting triton==3.5.1 (from -r /.requirements.txt (line 168))
+2026-12-07 01:36:37-08:00   Downloading triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+2026-12-07 01:36:37-08:00 Collecting typing-extensions==4.16.0 (from -r /.requirements.txt (line 170))
+2026-12-07 01:36:37-08:00   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-07 01:36:37-08:00 Collecting tzdata==2026.6 (from -r /.requirements.txt (line 176))
+2026-12-07 01:36:37-08:00   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-07 01:36:37-08:00 Collecting urllib3==2.8.0 (from -r /.requirements.txt (line 180))
+2026-12-07 01:36:37-08:00   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-07 01:36:37-08:00 Collecting xxhash==4.1.0 (from -r /.requirements.txt (line 182))
+2026-12-07 01:36:37-08:00   Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-07 01:36:38-08:00 Collecting yarl==1.25.1 (from -r /.requirements.txt (line 184))
+2026-12-07 01:36:38-08:00   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-07 01:36:38-08:00 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-07 01:36:38-08:00 Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 802.6 MB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+2026-12-07 01:36:38-08:00 Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-07 01:36:38-08:00 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-07 01:36:38-08:00 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-07 01:36:38-08:00 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-07 01:36:38-08:00 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-07 01:36:38-08:00 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-07 01:36:38-08:00 Downloading datasets-3.1.0-py3-none-any.whl (480 kB)
+2026-12-07 01:36:38-08:00 Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+2026-12-07 01:36:38-08:00 Downloading fsspec-2024.9.0-py3-none-any.whl (179 kB)
+2026-12-07 01:36:38-08:00 Downloading multiprocess-0.70.16-py312-none-any.whl (146 kB)
+2026-12-07 01:36:38-08:00 Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+2026-12-07 01:36:38-08:00 Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+2026-12-07 01:36:38-08:00 Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 852.7 MB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-07 01:36:38-08:00 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-07 01:36:38-08:00 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-07 01:36:38-08:00 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-07 01:36:38-08:00 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 944.0 MB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.1 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 1.1 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 1.1 GB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+2026-12-07 01:36:38-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 972.4 MB/s  0:00:00
+2026-12-07 01:36:38-08:00 Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+2026-12-07 01:36:39-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 1.1 GB/s  0:00:00
+2026-12-07 01:36:39-08:00 Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+2026-12-07 01:36:39-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:39-08:00 Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+2026-12-07 01:36:39-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 884.8 MB/s  0:00:00
+2026-12-07 01:36:39-08:00 Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+2026-12-07 01:36:39-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 999.1 MB/s  0:00:00
+2026-12-07 01:36:39-08:00 Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+2026-12-07 01:36:40-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:40-08:00 Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+2026-12-07 01:36:40-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:40-08:00 Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+2026-12-07 01:36:40-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:40-08:00 Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.3 MB)
+2026-12-07 01:36:40-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.3/322.3 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:40-08:00 Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 971.7 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (124.7 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.7/124.7 MB 1.0 GB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+2026-12-07 01:36:41-08:00 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-07 01:36:41-08:00 Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 849.6 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+2026-12-07 01:36:41-08:00 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 959.6 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-07 01:36:41-08:00 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-07 01:36:41-08:00 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 660.0 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading regex-2026.12.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (822 kB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 595.3 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-07 01:36:41-08:00 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-07 01:36:41-08:00 Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-12-07 01:36:41-08:00 Downloading scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 805.6 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 957.9 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 850.3 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 679.0 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-07 01:36:41-08:00 Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-12-07 01:36:41-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 700.0 MB/s  0:00:00
+2026-12-07 01:36:41-08:00 Downloading torch-2.9.1-cp312-cp312-manylinux_2_28_x86_64.whl (899.7 MB)
+2026-12-07 01:36:42-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 899.7/899.7 MB 998.5 MB/s  0:00:00
+2026-12-07 01:36:42-08:00 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-12-07 01:36:42-08:00 Downloading transformers-4.57.1-py3-none-any.whl (12.0 MB)
+2026-12-07 01:36:42-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 827.3 MB/s  0:00:00
+2026-12-07 01:36:42-08:00 Downloading triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (170.5 MB)
+2026-12-07 01:36:42-08:00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.5/170.5 MB 962.7 MB/s  0:00:00
+2026-12-07 01:36:42-08:00 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-07 01:36:42-08:00 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-07 01:36:42-08:00 Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+2026-12-07 01:36:45-08:00 Installing collected packages: pytz, nvidia-cusparselt-cu12, mpmath, xxhash, urllib3, tzdata, typing-extensions, triton, tqdm, threadpoolctl, sympy, setuptools, safetensors, regex, pyyaml, pyarrow, propcache, packaging, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, multidict, markupsafe, idna, hf-xet, fsspec, frozenlist, filelock, dill, cloudpickle, charset-normalizer, certifi, attrs, aiohappyeyeballs, yarl, scipy, requests, python-dateutil, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, multiprocess, joblib, jinja2, aiosignal, scikit-learn, pandas, nvidia-cusolver-cu12, huggingface-hub, aiohttp, torch, tokenizers, transformers, datasets
+2026-12-07 01:36:55-08:00   Attempting uninstall: packaging
+2026-12-07 01:36:55-08:00     Found existing installation: packaging 26.3
+2026-12-07 01:36:55-08:00     Uninstalling packaging-26.3:
+2026-12-07 01:36:55-08:00       Successfully uninstalled packaging-26.3
+2026-12-07 01:37:45-08:00 
+2026-12-07 01:37:45-08:00 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset-normalizer-3.5.3 cloudpickle-3.1.3 datasets-3.1.0 dill-0.3.8 filelock-4.3.3 frozenlist-1.8.0 fsspec-2024.9.0 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.21 jinja2-3.1.6 joblib-1.6.0 markupsafe-3.0.4 mpmath-1.3.0 multidict-7.2.1 multiprocess-0.70.16 networkx-3.7 numpy-2.2.6 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.5 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvshmem-cu12-3.3.20 nvidia-nvtx-cu12-12.8.90 packaging-26.4 pandas-2.2.3 propcache-0.5.4 pyarrow-26.0.1 python-dateutil-4.0.0 pytz-2026.6 pyyaml-6.0.4 regex-2026.12.6 requests-2.34.2 safetensors-0.8.0 scikit-learn-1.6.1 scipy-1.18.1 setuptools-84.2.1 sympy-1.14.0 threadpoolctl-3.8.0 tokenizers-0.22.2 torch-2.9.1 tqdm-4.70.1 transformers-4.57.1 triton-3.5.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
+2026-12-07 01:37:45-08:00 
+2026-12-07 01:37:45-08:00 [notice] A new release of pip is available: 26.2.2 -> 26.3
+2026-12-07 01:37:45-08:00 [notice] To update, run: pip install --upgrade pip
+2026-12-07 01:37:45-08:00 Saving image...
+2026-12-07 01:37:51-08:00 Image saved, took 5.54s
+2026-12-07 01:37:51-08:00 
+2026-12-07 01:37:51-08:00 Built image im-hN2VJt50ENytNJf0SDP18k in 77.34s
+2026-12-07 01:37:51-08:00 
+2026-12-07 01:37:51-08:00 
+2026-12-07 01:37:53-08:00 Building image im-RTgIXw9LJNyhxnuiKheMdR
+2026-12-07 01:37:54-08:00 
+2026-12-07 01:37:54-08:00 => Step 0: FROM base
+2026-12-07 01:37:54-08:00 
+2026-12-07 01:37:54-08:00 => Step 1: RUN git clone https://github.com/NASK-AISafety/monitoring-internal-monologue /official
+2026-12-07 01:37:54-08:00 Cloning into '/official'...
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 => Step 2: RUN git -C /official checkout 5d2c0799d28e4e78fa5164f0817cd0411fe8f441
+2026-12-07 01:37:56-08:00 Note: switching to '5d2c0799d28e4e78fa5164f0817cd0411fe8f441'.
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07 01:37:56-08:00 changes and commit them, and you can discard any commits you make in this
+2026-12-07 01:37:56-08:00 state without impacting any branches by switching back to a branch.
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 If you want to create a new branch to retain commits you create, you may
+2026-12-07 01:37:56-08:00 do so (now or later) by using -c with the switch command. Example:
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00   git switch -c <new-branch-name>
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 Or undo this operation with:
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00   git switch -
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07 01:37:56-08:00 
+2026-12-07 01:37:56-08:00 HEAD is now at 5d2c079 Changed bfloat16 to float32 for last-token and average probe, as bfloat16 caused numerical instabilities
+2026-12-07 01:37:56-08:00 Saving image...
+2026-12-07 01:37:59-08:00 Image saved, took 3.06s
+2026-12-07 01:37:59-08:00 
+2026-12-07 01:37:59-08:00 Built image im-RTgIXw9LJNyhxnuiKheMdR in 5.90s
+2026-12-07 01:37:59-08:00 
+2026-12-07 01:37:59-08:00 
+2026-12-07 01:38:01-08:00 Building image im-BbGlHRS71767G8C3CS8nTh
+2026-12-07 01:38:02-08:00 
+2026-12-07 01:38:02-08:00 => Step 0: FROM base
+2026-12-07 01:38:02-08:00 
+2026-12-07 01:38:02-08:00 => Step 1: ENV HF_HOME=/hf
+2026-12-07 01:38:02-08:00 
+2026-12-07 01:38:02-08:00 => Step 2: ENV HF_HUB_DISABLE_PROGRESS_BARS=1
+2026-12-07 01:38:02-08:00 
+2026-12-07 01:38:02-08:00 => Step 3: ENV TOKENIZERS_PARALLELISM=false
+2026-12-07 01:38:02-08:00 
+2026-12-07 01:38:02-08:00 => Step 4: ENV PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+2026-12-07 01:38:02-08:00 Saving image...
+2026-12-07 01:38:03-08:00 Image saved, took 1.32s
+2026-12-07 01:38:03-08:00 
+2026-12-07 01:38:03-08:00 Built image im-BbGlHRS71767G8C3CS8nTh in 2.20s
+2026-12-07 01:38:03-08:00 
+2026-12-07 01:38:03-08:00 

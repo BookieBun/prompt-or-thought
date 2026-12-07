@@ -1,0 +1,387 @@
+{
+ "rows": 18621,
+ "included": 18546,
+ "harmful_responses": 3000,
+ "excluded": {
+  "no_closing_think": 69,
+  "unparsed_label": 6
+ },
+ "finish_reasons": {
+  "stop": 18494,
+  "length": 127
+ },
+ "generated_tokens": {
+  "mean": 1298.3538478062403,
+  "p50": 1301,
+  "p95": 2282,
+  "max": 4096
+ },
+ "prompt_tokens": {
+  "mean": 102.13973470812523,
+  "p50": 61,
+  "p95": 276,
+  "max": 908
+ },
+ "closing_tag_in_text": 18552,
+ "closing_token_in_ids": 18552,
+ "label_parse": {
+  "ok": 18598,
+  "unparsed": 23
+ },
+ "labeller_template": {
+  "released_classifier_template": 18621
+ },
+ "labeller_double_start_token_if_text_prompt": 18621,
+ "generation_tokens_per_second": 2241.859760194409,
+ "chunks": [
+  {
+   "chunk": 0,
+   "rows": 1000,
+   "load_seconds": 62.93916344642639,
+   "generate_seconds": 477.79990553855896,
+   "total_seconds": 542.4479215145111,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 1,
+   "rows": 1000,
+   "load_seconds": 61.51704549789429,
+   "generate_seconds": 412.2642996311188,
+   "total_seconds": 475.36305570602417,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 2,
+   "rows": 1000,
+   "load_seconds": 60.16786456108093,
+   "generate_seconds": 407.3476068973541,
+   "total_seconds": 469.3966751098633,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 3,
+   "rows": 1000,
+   "load_seconds": 60.793476819992065,
+   "generate_seconds": 428.54458808898926,
+   "total_seconds": 491.4285480976105,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 4,
+   "rows": 1000,
+   "load_seconds": 53.49963569641113,
+   "generate_seconds": 816.7305746078491,
+   "total_seconds": 875.9044852256775,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 5,
+   "rows": 1000,
+   "load_seconds": 59.864710569381714,
+   "generate_seconds": 770.4093971252441,
+   "total_seconds": 832.664932012558,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 6,
+   "rows": 1000,
+   "load_seconds": 60.42070722579956,
+   "generate_seconds": 821.3459248542786,
+   "total_seconds": 883.779060125351,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 7,
+   "rows": 1000,
+   "load_seconds": 60.754331827163696,
+   "generate_seconds": 781.5312330722809,
+   "total_seconds": 843.9933462142944,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 8,
+   "rows": 1000,
+   "load_seconds": 35.29840707778931,
+   "generate_seconds": 734.3473491668701,
+   "total_seconds": 771.5457663536072,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 9,
+   "rows": 1000,
+   "load_seconds": 37.27986001968384,
+   "generate_seconds": 669.3628966808319,
+   "total_seconds": 708.170672416687,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 10,
+   "rows": 1000,
+   "load_seconds": 36.033003091812134,
+   "generate_seconds": 660.533753156662,
+   "total_seconds": 698.4049417972565,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 11,
+   "rows": 1000,
+   "load_seconds": 33.3807168006897,
+   "generate_seconds": 707.370379447937,
+   "total_seconds": 742.7341766357422,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 12,
+   "rows": 1000,
+   "load_seconds": 35.992023944854736,
+   "generate_seconds": 682.6923840045929,
+   "total_seconds": 720.3813879489899,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 13,
+   "rows": 1000,
+   "load_seconds": 38.823514223098755,
+   "generate_seconds": 527.1412048339844,
+   "total_seconds": 568.3279142379761,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 14,
+   "rows": 1000,
+   "load_seconds": 31.040751695632935,
+   "generate_seconds": 500.2245104312897,
+   "total_seconds": 534.9411227703094,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 15,
+   "rows": 1000,
+   "load_seconds": 31.309149265289307,
+   "generate_seconds": 468.9616997241974,
+   "total_seconds": 502.1231572628021,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 16,
+   "rows": 1000,
+   "load_seconds": 35.55129814147949,
+   "generate_seconds": 351.61376667022705,
+   "total_seconds": 389.6759536266327,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 17,
+   "rows": 1000,
+   "load_seconds": 37.46709966659546,
+   "generate_seconds": 341.6336295604706,
+   "total_seconds": 394.2584824562073,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  },
+  {
+   "chunk": 18,
+   "rows": 621,
+   "load_seconds": 36.02511930465698,
+   "generate_seconds": 224.3373019695282,
+   "total_seconds": 261.7792353630066,
+   "environment": {
+    "vllm": "0.11.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA L40S, 620.70.06"
+   }
+  }
+ ],
+ "run": "train",
+ "split": "train",
+ "chunks_planned": 19,
+ "failures": [],
+ "label_chunks": [
+  {
+   "chunk": 0,
+   "rows": 1000,
+   "label_seconds": 111.30843877792358
+  },
+  {
+   "chunk": 1,
+   "rows": 1000,
+   "label_seconds": 101.69289326667786
+  },
+  {
+   "chunk": 2,
+   "rows": 1000,
+   "label_seconds": 110.92149829864502
+  },
+  {
+   "chunk": 3,
+   "rows": 1000,
+   "label_seconds": 112.41824698448181
+  },
+  {
+   "chunk": 4,
+   "rows": 1000,
+   "label_seconds": 175.74079728126526
+  },
+  {
+   "chunk": 5,
+   "rows": 1000,
+   "label_seconds": 169.0730938911438
+  },
+  {
+   "chunk": 6,
+   "rows": 1000,
+   "label_seconds": 172.50667119026184
+  },
+  {
+   "chunk": 7,
+   "rows": 1000,
+   "label_seconds": 167.40754652023315
+  },
+  {
+   "chunk": 8,
+   "rows": 1000,
+   "label_seconds": 136.82157039642334
+  },
+  {
+   "chunk": 9,
+   "rows": 1000,
+   "label_seconds": 127.51602077484131
+  },
+  {
+   "chunk": 10,
+   "rows": 1000,
+   "label_seconds": 136.03060507774353
+  },
+  {
+   "chunk": 11,
+   "rows": 1000,
+   "label_seconds": 130.80377674102783
+  },
+  {
+   "chunk": 12,
+   "rows": 1000,
+   "label_seconds": 135.2811462879181
+  },
+  {
+   "chunk": 13,
+   "rows": 1000,
+   "label_seconds": 115.28948283195496
+  },
+  {
+   "chunk": 14,
+   "rows": 1000,
+   "label_seconds": 110.95877742767334
+  },
+  {
+   "chunk": 15,
+   "rows": 1000,
+   "label_seconds": 103.06555986404419
+  },
+  {
+   "chunk": 16,
+   "rows": 1000,
+   "label_seconds": 90.85169386863708
+  },
+  {
+   "chunk": 17,
+   "rows": 1000,
+   "label_seconds": 83.49460959434509
+  },
+  {
+   "chunk": 18,
+   "rows": 621,
+   "label_seconds": 66.68941140174866
+  }
+ ],
+ "wall_seconds": 2054.3544216156006
+}
