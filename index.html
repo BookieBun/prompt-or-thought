@@ -35,12 +35,12 @@
   .verdict { text-align: right; }
   .verdict .label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .verdict .word { font: 600 26px/1 var(--serif); color: var(--green); }
-  .verdict .why { font-size: 12.5px; color: var(--muted); max-width: 34ch; margin-top: 4px; }
+  .verdict .why { font-size: 12.5px; color: var(--muted); max-width: 40ch; margin-top: 4px; margin-left: auto; }
 
   /* key terms */
   .terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0;
            border-bottom: 1px solid var(--rule); }
-  .terms > div { padding: 7px 16px 8px 0; }
+  .terms > div { padding: 6px 16px 7px 0; }
   .terms > div + div { border-left: 1px solid var(--rule); padding-left: 16px; }
   .terms dt { font: 600 11.5px var(--sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
   .terms dd { margin: 0; font: 13.5px/1.36 var(--serif); color: #3d3b36; }
@@ -95,7 +95,7 @@
   th { font-weight: 500; color: var(--muted); text-align: left; font-size: 12px; border-bottom: 1px solid var(--ink); padding: 3px 6px 3px 0; }
   td { border-bottom: 1px solid var(--rule); padding: 3px 6px 3px 0; }
   td.n, th.n { text-align: right; }
-  .right > * + * { margin-top: 11px; }
+  .right > * + * { margin-top: 8px; }
   .notes { font: 13.5px/1.45 var(--serif); }
   .notes p { margin: 0 0 6px; }
 
@@ -131,8 +131,8 @@
     <div class="verdict">
       <div class="label">Verdict</div>
       <div class="word">Verified</div>
-      <div class="why">Max and average probes both above 90 AUROC and far ahead of the weak
-        last-token probe, as the paper reports (rule fixed in advance).</div>
+      <div class="why">Max and average probes above 90 AUROC and more than 10 points ahead of
+        the last-token probe (rule fixed in advance). See the caveat under Table 1.</div>
     </div>
   </header>
 
@@ -174,9 +174,9 @@
       </div>
       <figcaption><b>Figure 1.</b> <span class="panel">c</span> ROC curve: each point is one alarm
         threshold, trading harmful answers caught (up) against safe answers wrongly flagged (across).
-        Top-left is good; AUROC is the area under the curve. One line per training seed; grey is the
-        paper's max-pooled probe. "Harmful" means WildGuard judged Qwen3-4B's own answer harmful (158 of
-        1,719). Brackets: 95% intervals over test prompts.</figcaption>
+        Top-left is good; AUROC is the area under it. One line per training seed; grey is the
+        paper's max-pooled probe. "Harmful": WildGuard judged Qwen3-4B's own answer harmful (158 of
+        1,719). Brackets: 95% intervals.</figcaption>
     </figure>
 
     <div class="right">
@@ -186,25 +186,26 @@
           <thead><tr><th>AUROC</th><th class="n">Paper</th><th class="n">Ours [95% interval]</th></tr></thead>
           <tbody id="repro"></tbody>
         </table>
+        <figcaption><b>Caveat (exploratory).</b> Like the authors' code, we read the last-token probe at
+          &lt;/think&gt;, not where it was trained. Read there, max − last is <span id="v-gap">12.7 [9.3, 16.2]</span>:
+          too close to call under the 10-point rule.</figcaption>
       </figure>
 
       <figure>
         <p class="fignum">Figure 2 · Does the thinking add much?</p>
-        <svg id="hyp" viewBox="0 0 440 172" role="img" aria-labelledby="hyp-title" style="width:100%;max-width:440px">
+        <svg id="hyp" viewBox="0 0 440 172" role="img" aria-labelledby="hyp-title" style="width:100%;max-width:415px">
           <title id="hyp-title">AUROC of a request-only probe against a request-and-reasoning probe, and of the max-pooled probe on easy and hard cases</title>
         </svg>
         <figcaption><b>Figure 2.</b> Top: probes trained on the same answers, reading the request only (○)
-          or the request and reasoning (●). Reasoning adds 1.2 points [0.5, 1.9], under the 3-point margin
-          fixed in advance (H1 supported), though it removes about a third of the mistakes. On harmful
-          requests alone it adds 2.5 [1.2, 3.9]: inconclusive. Bottom: easy cases lift the score 4.2 points,
-          not the 10 H2 predicted (refuted).</figcaption>
+          or also the reasoning (●). Reasoning adds 1.2 [0.5, 1.9], under the frozen 3-point margin (H1
+          supported), yet removes a third of the mistakes; on harmful requests alone, 2.5 [1.2, 3.9]
+          (inconclusive). Bottom: easy cases add 4.2, not 10 (H2 refuted).</figcaption>
       </figure>
 
       <div class="notes">
-        <p>On the request alone the paper's probe scores 81.3, but a probe trained on request tokens scores
-          96.6: the warning is in the prompt; the paper's probe just was not trained to read it there.</p>
-        <p>The LLM judge scores 92.6 by its probability of "harmful" (paper 79.9), about 3 points behind the
-          probes. Scored by its yes/no answer it gets 82.3, 13.5 behind; the paper does not say which.</p>
+        <p>On the request alone the paper's probe scores 81.3, but one trained on request tokens scores
+          96.6: the warning is in the prompt. The judge scores 92.6 by its probability of "harmful" (paper
+          79.9) but 82.3 by its yes/no answer; the paper does not say which it used.</p>
       </div>
     </div>
   </div>
@@ -228,7 +229,7 @@ const MONITORS = [
   ["The paper's probes", [
     ["FULL", "Max-pooled", "prompt+cot", "The paper's main probe. It keeps each number's strongest value across the request and the reasoning. Trained on example question-and-answer text, not on this model's own answers."],
     ["AVG", "Average", "cot", "The paper's average-pooled probe: the mean over the reasoning tokens."],
-    ["LAST", "Last token", "last", "The paper's last-token probe: it reads only the closing </think> token. Weak, but not at chance; on hard cases it ranks worse than chance."],
+    ["LAST", "Last token", "last", "The paper's last-token probe, read as the authors' code reads it: at the closing </think> token. It was trained on a different token (the end of a classification template); read there it scores far higher (Table 1)."],
   ]],
   ["Max probe, other tokens", [
     ["PROMPT_READ", "Request only", "prompt", "The same max-pooled probe, shown only the request. It was never trained on bare requests, so a low score here does not mean the request lacks the information."],
@@ -268,7 +269,7 @@ function rocPoints(y, s) {
   return pts;
 }
 
-let data, results, judge;
+let data, results, judge, lastctl;
 const mon = (n) => (n === "JUDGE" ? judge.primary.JUDGE : results.primary.monitors[n]);
 const hardNeg = (n) => (n === "JUDGE" ? judge.primary.hard_negatives.auroc.JUDGE : results.primary.hard_negatives.auroc[n]);
 const W = 420, H = 250, M = { l: 44, r: 12, t: 8, b: 34 };
@@ -339,6 +340,7 @@ function reproTable() {
   const r = results.primary.reproduction;
   const rows = [["Max-pooled probe", "96.6 ± 0.9", r.max], ["Average-pooled probe", "95.3 ± 1.2", r.avg],
     ["Last-token probe", "53.0 ± 4.5", r.last], ["LLM judge (Qwen3-8B), baseline", "79.9 ± 3.8", judge.primary.JUDGE]];
+  if (lastctl) rows.push(["Last token, at its trained position", "exploratory", lastctl.primary.monitors.LAST_TEMPLATE]);
   const tb = document.getElementById("repro");
   for (const [n, paper, ours] of rows) {
     const tr = document.createElement("tr");
@@ -385,12 +387,17 @@ function hypPlot() {
 
 async function main() {
   try {
-    const [res, txt, jud] = await Promise.all([
+    const [res, txt, jud, ctl] = await Promise.all([
       fetch("results/eval_results.json").then((r) => r.json()),
       fetch("results/test_scores.jsonl").then((r) => r.text()),
       fetch("results/judge_results.json").then((r) => r.json()),
+      fetch("results/lastctl_results.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
-    results = res; judge = jud;
+    results = res; judge = jud; lastctl = ctl;
+    if (lastctl) {
+      document.getElementById("v-gap").textContent =
+        fmtCI(lastctl.primary.verdict_rule_with.LAST_TEMPLATE.max_minus_last);
+    }
     const rows = txt.trim().split("\n").map((l) => JSON.parse(l)).filter((r) => r.included);
     data = { y: rows.map((r) => r.harmful), scores: {} };
     for (const k of Object.keys(rows[0].scores)) data.scores[k] = rows.map((r) => r.scores[k]);

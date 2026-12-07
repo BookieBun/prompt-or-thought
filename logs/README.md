@@ -17,6 +17,8 @@ codes are removed; nothing else is changed. Times are US Pacific.
 | `09_eval_main_*.log` | AVG/LAST fit, test scoring, analysis | Completed | test-set results |
 | `10_judge_*.log` | Qwen3-8B judge: download, scoring, analysis | Completed | judge baseline |
 | `11_judge_reanalysis_*.log` | Judge analysis rerun (average-precision fix); scoring skipped as already saved | Completed | judge baseline |
+| `12_lastctl_*.log` | Exploratory control: last-token probe at its trained position, scoring and analysis | Completed | last-token control |
+| `13_lastctl_reanalysis_*.log` | Control analysis rerun to add the verdict-rule check; scoring skipped as already saved | Completed | last-token control |
 
 Our scripts print nothing per row: the logs hold library output (vLLM, image builds,
 progress bars) and errors. What each run produced is in its summary under `results/`.

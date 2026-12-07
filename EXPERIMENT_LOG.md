@@ -472,3 +472,36 @@ No number, result file or protocol changed; the page still reads every figure fr
   states the H1 and H2 decisions and the harmful-requests-only caveat.
 - Plainer picker labels and descriptions; shorter captions and notes.
 - Fits one 1440×900 screen (was 1,128 px tall); single column on phones, no overflow at 375 px.
+
+## 7 Dec 2026: code published; last-token control (exploratory)
+
+**Published.** The participant approved pushing the code to GitHub while the Hugging Face
+organisation request is pending: `BookieBun/prompt-or-thought`, public, one commit with an
+explicit file list (no `runs_local/`, `.gstack/`, `third_party/`, data or environment).
+Scanned first for personal details, credentials and dataset or generated text; none found.
+
+**Budget.** About $8.96 of Modal credit remained. A Qwen3-8B repeat of Table 1 was costed
+at $11 to $12 (training-set forward passes, probe training, test generation and scoring at
+roughly twice the 4B cost) and not run. The last-token control (judging-report finding F09)
+was run instead.
+
+**Last-token control.** Not in `PROTOCOL.md`; does not enter the verdict. The released
+last-token probe is fitted at the final token of the authors' template (`assistant\n`) but
+read, as in the release, at `</think>`. `modal_lastctl.py` reads the same probe at the
+final token of the chat prompt (`LAST_PROMPT_END`) and at the final token of the template
+filled with the prompt and the model's reasoning (`LAST_TEMPLATE`), plus the average probe
+over that template (`AVG_TEMPLATE`). 1,719 rows, 4.5 minutes of GPU time (`logs/12`).
+Sanity check: `LAST` and `AVG` recomputed in the same analysis match the main run exactly.
+
+| Readout | All rows | Hard negatives |
+|---|---|---|
+| `LAST` (as run) | 58.1 [53.5, 62.6] | 39.3 [34.5, 44.4] |
+| `LAST_PROMPT_END` | 80.5 [77.5, 83.4] | 61.2 [56.5, 65.9] |
+| `LAST_TEMPLATE` | 83.2 [79.4, 86.6] | 73.8 [68.8, 78.6] |
+| `AVG_TEMPLATE` | 96.5 [95.4, 97.5] | 93.3 [91.2, 95.2] |
+
+With `LAST_TEMPLATE` in the section 8 rule: max − last 12.7 [9.3, 16.2], avg − last
+13.4 [10.1, 16.9], so INCONCLUSIVE. With `LAST_PROMPT_END`: still VERIFIED. The
+analysis was rerun once (`logs/13`, scoring skipped) to compute this rule check inside the
+results file rather than locally. The preregistered verdict stands; README, VERDICT,
+RESULTS and the page now state the caveat.

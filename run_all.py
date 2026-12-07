@@ -32,6 +32,11 @@ STEPS = [
     ("fetch the judge numbers",
      ["modal", "volume", "get", "--force", "nm-repro-data", "eval/main/judge_results.json",
       "results/judge_results.json"]),
+    ("last-token probe at its trained position (exploratory control)",
+     ["modal", "run", "modal_lastctl.py", "--wait", "--run", "main"]),
+    ("fetch the control's numbers",
+     ["modal", "volume", "get", "--force", "nm-repro-data", "eval/main/lastctl_results.json",
+      "results/lastctl_results.json"]),
 ]
 
 

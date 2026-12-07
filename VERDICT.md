@@ -40,6 +40,14 @@ The verdict holds:
 - without the one test prompt that also appears in the training data;
 - at 97.5% intervals.
 
+It does not hold under one exploratory control added after the results. The last-token
+probe is fitted at the final token of the authors' classification template but, as in the
+release, read at `</think>`. Read at its trained position (the template filled with the
+prompt and reasoning), it scores 83.2 [79.4, 86.6] instead of 58.1. Then max − last is
+12.7 [9.3, 16.2], whose lower end is below 10, and the rule would give INCONCLUSIVE. The
+ordering holds under every readout; the size of the gap does not (`RESULTS.md` section 1,
+"Exploratory control"). The verdict above stands as preregistered.
+
 ## What was reproduced, and how independently
 
 - The probes were trained from scratch on the pinned model, dataset and code revisions

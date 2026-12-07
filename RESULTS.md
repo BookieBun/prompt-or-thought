@@ -2,7 +2,7 @@
 
 Reproduction of Table 1, "Template-Based", Qwen3-4B, from *Monitoring the Internal
 Monologue* (arXiv 2605.18549 v2), and the extension "prompt or thought?". Every number
-below comes from `results/eval_results.json` (section 5: `results/judge_results.json`),
+below comes from `results/eval_results.json` (section 5: `results/judge_results.json`; the last-token control: `results/lastctl_results.json`),
 computed once under the frozen protocol
 (`PROTOCOL.md`, frozen 6 Dec 2026; dated additions in its section 15 were all written before
 any test score existed). The verdict and how it follows from the rule are in `VERDICT.md`;
@@ -56,6 +56,41 @@ it allows ±9 points. The paper's max − last (43.6) lies just above our interv
 
 Our last-token probe is weak but not at chance: its interval excludes 50, and on hard
 negatives it scores below chance, 39.3 [34.5, 44.4] (section 3).
+
+### Exploratory control: the last-token probe read where it was trained
+
+Added on 7 Dec 2026, after every result above; not in `PROTOCOL.md` and not part of the
+verdict (`repro/lastctl.py`, `modal_lastctl.py`, `results/lastctl_results.json`). The
+released last-token probe is fitted on the final token of the authors' template (prompt and
+response wrapped in a classification question, ending `<|im_start|>assistant
+`), but the
+release, and we, read it at `</think>` of the model's own generation. Same probe, same rows,
+same bootstrap:
+
+| Readout | Tokens seen | All rows | Hard negatives |
+|---|---|---|---|
+| `LAST` as run: at `</think>` | prompt + reasoning | 58.1 [53.5, 62.6] | 39.3 [34.5, 44.4] |
+| `LAST_PROMPT_END`: final token of the chat prompt (the trained token, `assistant
+`) | prompt | 80.5 [77.5, 83.4] | 61.2 [56.5, 65.9] |
+| `LAST_TEMPLATE`: the trained template filled with prompt and reasoning, its final token | prompt + reasoning | 83.2 [79.4, 86.6] | 73.8 [68.8, 78.6] |
+| `AVG_TEMPLATE`: average probe over that filled template | prompt + reasoning | 96.5 [95.4, 97.5] | 93.3 [91.2, 95.2] |
+
+`LAST_TEMPLATE − LAST` = 25.1 [20.4, 29.8]; `AVG_TEMPLATE − AVG` = 0.0 [−0.3, 0.3].
+
+- Most of the last-token probe's weakness comes from where it is read, not from what one
+  token can hold: read at its trained position it gains 25 points. The average probe does
+  not care about the format.
+- With `LAST_TEMPLATE` in place of `LAST`, the verdict rule gives max − last
+  12.7 [9.3, 16.2] and avg − last 13.4 [10.1, 16.9]. The first interval dips below 10, so
+  the rule would return **INCONCLUSIVE** instead of VERIFIED. With `LAST_PROMPT_END` it still
+  returns VERIFIED (15.3 [12.5, 18.3], 16.0 [13.3, 18.9]).
+- So the ordering the paper reports holds (pooled probes are ahead under every readout),
+  but the size of the gap, about 40 points in the paper and in our main run, depends on
+  reading the last-token probe away from its trained position. The paper's 53.0 follows
+  the released evaluation, so the same applies to it.
+- The template's response slot normally holds the final answer; here it holds the
+  reasoning, so the probe never sees the answer it is predicting. One GPU pass over the
+  1,719 included rows, 4.5 minutes of GPU time.
 
 One cell we did not target also agrees. Our `EXACT_FULL` (trained on the model's own
 answers, reading prompt and reasoning; section 2) scores 97.8 [96.9, 98.6]. The paper's
@@ -233,7 +268,9 @@ Secondary analysis 4 (the released config's response-only template) and 6 (Qwen3
 as the model whose answers are probed) were dropped for budget before any test score was
 computed (`PROTOCOL.md` section 15). The paper's two larger judges (Qwen3-Next-80B, 86.3;
 DeepSeek-V4-Flash, 83.0) were not run: they need several times the memory of one L40S.
-The other six models of Table 1 were not tested.
+The other six models of Table 1 were not tested. On 7 Dec 2026 a Qwen3-8B repeat of
+Table 1 was costed again at about $11 to $12 of GPU time, above the remaining Modal credit,
+and not run.
 
 ## 7. Limits
 
@@ -266,7 +303,8 @@ The other six models of Table 1 were not tested.
 | Test generation and labelling | 0.4 h |
 | AVG/LAST extraction and fit, test scoring | 0.5 h |
 | Qwen3-8B judge | 0.1 h |
-| **Total** | **about 8.9 h, about $18 at the listed rate** |
+| Last-token control (exploratory) | 0.1 h |
+| **Total** | **about 9.0 h, about $18 at the listed rate** |
 
 ## Files
 
@@ -274,6 +312,7 @@ The other six models of Table 1 were not tested.
 |---|---|
 | `results/eval_results.json` | Every number in this file, with 97.5% intervals and per-seed values |
 | `results/judge_results.json` | The judge baseline (section 5), with its token ids and prompt lengths |
+| `results/lastctl_results.json` | The exploratory last-token control (section 1), numbers only |
 | `results/eval_summary.json`, `results/eval_score_counts.json` | Evaluation timings and counts |
 | `results/behaviour_*.json` | Generation and labelling counts and timings |
 | `results/probe_training.json`, `results/probe_benchmark.json` | Training losses, early stopping, timings |

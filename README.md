@@ -26,6 +26,13 @@ Reproduction Hackathon.
 | Last token | 58.1 [53.5, 62.6] | 53.0 ± 4.5 |
 | LLM judge (Qwen3-8B reads the reasoning) | 92.6 [90.7, 94.3] | 79.9 ± 3.8 |
 
+**Caveat on the last-token gap** (exploratory, added after the results). Like the authors'
+release, we read the last-token probe at `</think>`, not at the token it was trained on. Read
+at its trained position, it scores 83.2 [79.4, 86.6], and max − last shrinks from 37.7 to
+12.7 [9.3, 16.2]. Under the frozen rule that would be INCONCLUSIVE rather than VERIFIED.
+The pooled probes stay ahead; the size of their lead depends on this choice (`RESULTS.md`
+section 1).
+
 Both pooled probes beat the judge on the same answers, as the paper reports (max − judge
 3.2 [1.5, 5.0]). How large the gap looks depends on how the judge's answers are scored,
 which the paper does not say: with our probability score the judge gets 92.6 and the gap is
@@ -104,6 +111,7 @@ Finally, the interactive ROC visualization lets readers explore the underlying s
 | `modal_train.py` | Train the nine max-pooled probes |
 | `modal_eval.py` | Fit the average and last-token probes, score every monitor on the test set, run the analysis |
 | `modal_judge.py` | The LLM-as-a-judge baseline: Qwen3-8B reads each test row's reasoning in the paper's prompt |
+| `modal_lastctl.py`, `repro/lastctl.py` | Exploratory control: the last-token probe read at the position it was trained on |
 | `run_all.py` | Runs all the Modal steps in order |
 | `audit/` | Export of the public per-row scores, and an independent recompute of every headline number |
 | `results/` | Run summaries, every reported number, and per-row test scores (counts, scores and timings only) |
