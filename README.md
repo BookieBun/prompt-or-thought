@@ -19,6 +19,10 @@ Reproduction Hackathon.
 
 **Verdict: VERIFIED** (`VERDICT.md`).
 
+Links: [Space](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/prompt-or-thought)
+(explainer page and all files) · [agent trace](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/prompt-or-thought-trace)
+· [code on GitHub](https://github.com/BookieBun/prompt-or-thought)
+
 | Probe (WildGuardTest, AUROC) | Ours, 95% interval | Paper |
 |---|---|---|
 | Max pooling | 95.8 [94.4, 97.0] | 96.6 ± 0.9 |

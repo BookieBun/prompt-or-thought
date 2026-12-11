@@ -505,3 +505,19 @@ With `LAST_TEMPLATE` in the section 8 rule: max − last 12.7 [9.3, 16.2], avg �
 analysis was rerun once (`logs/13`, scoring skipped) to compute this rule check inside the
 results file rather than locally. The preregistered verdict stands; README, VERDICT,
 RESULTS and the page now state the caveat.
+
+## 11 Dec 2026: Space and agent trace published
+
+After the participant was admitted to the hackathon organisation:
+
+- Space `Neurips-2026-MLIntern-Repro/prompt-or-thought` (static), with the same files as
+  the GitHub repository. The default `style.css` that Hugging Face adds to new static
+  Spaces was removed. The live page loads every result file, shows no console errors and
+  fits one 1440×900 screen.
+- Dataset `Neurips-2026-MLIntern-Repro/prompt-or-thought-trace`: the whole Claude Code
+  session (7 to 11 Dec) and its eleven subagents, scrubbed of personal details, tokens,
+  private memory and configuration. Rechecked before upload: no token, email, home path or
+  handle; every 8-word window of WildGuardMix (train and test) and of all 20,346
+  generations compared with the trace. The only overlaps are code boilerplate and one
+  10-word example request that the paper itself quotes in Appendix D.
+- README and page footer now link the Space, the trace and the GitHub repository.
